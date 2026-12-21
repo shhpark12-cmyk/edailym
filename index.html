@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이데일리M 디지털 컨텐츠 사이트맵</title>
+
+  <!-- Google Fonts: Noto Sans KR & Pretendard CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    as="style"
+    crossorigin
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+  />
+
+  <style>
+    /* =====================================================================
+       1. 디자인 토큰 & 리셋 스타일
+       ===================================================================== */
+    :root {
+      --bg-page: #F5F7FA;
+      --bg-card: #FFFFFF;
+      --border-default: #E5E7EB;
+      --border-subtle: #F1F5F9;
+      --text-primary: #111827;
+      --text-secondary: #1F2937;
+      --text-body: #374151;
+      --text-muted: #6B7280;
+      --text-light: #9CA3AF;
+
+      --brand-red: #DC2626;
+      --brand-red-header: #D62828;
+      --media-burgundy: #7C221A;
+
+      --status-active: #16A34A;
+      --status-admin: #2563EB;
+      --status-season: #475569;
+
+      --badge-link-bg: #FFF1F2;
+      --badge-link-border: #FECDD3;
+      --badge-link-text: #E11D48;
+
+      --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.03);
+      --radius-card: 18px;
+      --radius-kpi: 14px;
+      --container-max: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    a, button, input {
+      font-family: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    /* =====================================================================
+       2. 상단 헤더 바 (고정 높이 60px)
+       ===================================================================== */
+    .top-header {
+      background-color: #FFFFFF;
+      border-bottom: 1px solid var(--border-default);
+      height: 60px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .top-header .container {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--brand-red-header);
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-body);
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .header-cta:hover {
+      background-color: #F9FAFB;
+      border-color: #D1D5DB;
+      color: var(--text-primary);
+    }
+
+    /* =====================================================================
+       3. 메인 영역 & 타이틀 섹션
+       ===================================================================== */
+    main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .title-section {
+      margin-top: 44px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-red);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .page-title {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+    }
+
+    .page-subtitle {
+      font-size: 13.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .data-as-of {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    /* =====================================================================
+       4. KPI 요약 카드 (4열 그리드)
+       ===================================================================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-kpi);
+      box-shadow: var(--shadow-card);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+    }
+
+    .kpi-value.green { color: var(--status-active); }
+    .kpi-value.blue { color: var(--status-admin); }
+
+    /* =====================================================================
+       5. 필터 탭 & 검색 바
+       ===================================================================== */
+    .controls-bar {
+      margin-top: 24px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .controls-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-pill-group {
+      display: inline-flex;
+      align-items: center;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .filter-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .filter-tab:hover {
+      color: var(--text-primary);
+      background-color: #F8FAFC;
+    }
+
+    .filter-tab.active {
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      border-color: #D1D5DB;
+      font-weight: 700;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+    }
+
+    .link-count-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #FEF2F2;
+      border: 1px solid #FECDD3;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #E11D48;
+      white-space: nowrap;
+    }
+
+    .link-count-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: #E11D48;
+      display: inline-block;
+    }
+
+    .search-box {
+      position: relative;
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      color: var(--text-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 38px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: 999px;
+      padding: 0 16px 0 36px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      outline: none;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-light);
+    }
+
+    .search-input:focus {
+      border-color: #9CA3AF;
+      box-shadow: 0 0 0 3px rgba(156, 163, 175, 0.15);
+    }
+
+    /* =====================================================================
+       6. 대형 미디어 분할 카드 (일간스포츠 + KGMA, 이코노미스트 + 일인치·스트롱맨)
+       ===================================================================== */
+    .media-cards-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .media-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+    }
+
+    .media-card-left {
+      width: 220px;
+      flex-shrink: 0;
+      padding: 28px 20px;
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background-color: #FFFFFF;
+    }
+
+    .media-badge-circle {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background-color: var(--media-burgundy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .media-badge-code {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .media-badge-sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      margin-top: 2px;
+      opacity: 0.9;
+    }
+
+    .media-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-top: 14px;
+    }
+
+    .media-card-meta {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-light);
+      margin-top: 4px;
+    }
+
+    .media-connected-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 10px;
+    }
+
+    .media-connected-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background-color: #FEF2F2;
+      border: 1px solid #FECDD3;
+      color: var(--media-burgundy);
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .media-card-right {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 14px 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 8px;
+      align-content: start;
+    }
+
+    .media-sub-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 4px 4px;
+      padding: 8px 12px;
+      background-color: #F8FAFC;
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+    }
+
+    .media-sub-header.first-block {
+      margin-top: 2px;
+    }
+
+    .media-sub-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .media-sub-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .media-sub-icon svg {
+      width: 13px;
+      height: 13px;
+    }
+
+    .media-sub-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .connected-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-default);
+      color: var(--text-muted);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+      flex-shrink: 0;
+    }
+
+    .media-sub-meta {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .media-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .media-row:hover {
+      background-color: #F8FAFC;
+    }
+
+    .media-row.span-full {
+      grid-column: 1 / -1;
+    }
+
+    .media-row.no-border-bottom-desktop,
+    .media-row.no-border-bottom-all {
+      border-bottom-color: transparent;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .platform-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .row-text-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .row-title-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .row-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      line-height: 1.35;
+      word-break: keep-all;
+    }
+
+    .row-sub {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: var(--text-light);
+      line-height: 1.35;
+      margin-top: 1px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--badge-link-bg);
+      border: 1px solid var(--badge-link-border);
+      color: var(--badge-link-text);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 1px 5px;
+      border-radius: 4px;
+      line-height: 1.25;
+      flex-shrink: 0;
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .row-right-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      line-height: 1.25;
+    }
+
+    .platform-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .status-label {
+      font-size: 10.5px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-label.active { color: var(--status-active); }
+    .status-label.admin { color: var(--status-admin); }
+    .status-label.season { color: var(--status-season); }
+
+    .arrow-icon {
+      width: 13px;
+      height: 13px;
+      color: #CBD5E1;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, color 0.16s ease;
+    }
+
+    .media-row:hover .arrow-icon,
+    .group-row:hover .arrow-icon {
+      color: #475569;
+      transform: translate(2px, -2px);
+    }
+
+    div.media-row .arrow-icon,
+    div.group-row .arrow-icon {
+      opacity: 0.38;
+    }
+
+    /* =====================================================================
+       7. 하단 3열 그룹 카드 그리드 (카드 5개 · 내부 빈 여백 제거 및 행 밀착 배치)
+       ===================================================================== */
+    .group-grid {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .group-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .group-card.span-two-rows {
+      grid-row: span 2;
+    }
+
+    .group-card-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .group-header-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .group-header-text {
+      min-width: 0;
+    }
+
+    .group-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .group-subtitle {
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+
+    .group-card-body {
+      padding: 6px 14px 12px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .group-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .group-row:hover {
+      background-color: #F8FAFC;
+    }
+
+    .group-row .status-label {
+      font-size: 11px;
+    }
+
+    /* 검색 결과 없음 상태 */
+    .empty-state {
+      display: none;
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-card);
+      padding: 56px 24px;
+      text-align: center;
+      margin-top: 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .empty-state.show {
+      display: block;
+    }
+
+    .empty-state-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .empty-state-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* =====================================================================
+       8. 하단 푸터
+       ===================================================================== */
+    .site-footer {
+      margin-top: 48px;
+      border-top: 1px solid var(--border-default);
+      padding: 20px 0 36px;
+    }
+
+    .site-footer .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-light);
+    }
+
+    /* =====================================================================
+       9. 우측 하단 토스트 알림
+       ===================================================================== */
+    .toast-container {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background-color: #111827;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      padding: 12px 16px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 360px;
+      line-height: 1.4;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #F43F5E;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       10. 반응형 미디어 쿼리
+       ===================================================================== */
+    @media (max-width: 1024px) {
+      .group-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .group-card.span-two-rows {
+        grid-row: auto;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .media-card {
+        flex-direction: column;
+      }
+
+      .media-card-left {
+        width: 100%;
+        padding: 22px 20px;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .media-card-right {
+        padding: 10px 12px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+
+      .title-section {
+        margin-top: 28px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .page-title {
+        font-size: 23px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .kpi-card {
+        padding: 16px 18px;
+      }
+
+      .kpi-value {
+        font-size: 26px;
+      }
+
+      .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .controls-left {
+        justify-content: flex-start;
+      }
+
+      .search-box {
+        width: 100%;
+      }
+
+      .media-card-right {
+        grid-template-columns: 1fr;
+      }
+
+      .media-row.no-border-bottom-desktop:not(.no-border-bottom-all) {
+        border-bottom-color: var(--border-subtle);
+      }
+
+      .media-sub-header {
+        flex-wrap: wrap;
+        margin-left: 0;
+        margin-right: 0;
+      }
+
+      .group-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .site-footer .container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .toast-container {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+      }
+
+      .toast {
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. 상단 고정 헤더 -->
+  <header class="top-header">
+    <div class="container">
+      <div class="brand-group">
+        <a href="#" class="brand-logo" id="headerLogo">이데일리M</a>
+        <span class="brand-sub" id="headerBrandSub">DIGITAL CONTENT SITEMAP</span>
+      </div>
+      <a href="https://isplus.com" target="_blank" rel="noopener noreferrer" class="header-cta" id="headerCta">
+        공식 홈페이지
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17L17 7"></path>
+          <path d="M7 7h10v10"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- 2. 메인 컨텐츠 -->
+  <main class="container">
+    <!-- 타이틀 섹션 -->
+    <section class="title-section">
+      <div>
+        <div class="eyebrow" id="pageEyebrow">CONTENT DIRECTORY / 2026</div>
+        <h1 class="page-title" id="pageTitle">이데일리M 디지털 컨텐츠 사이트맵</h1>
+        <p class="page-subtitle" id="pageSubtitle">미디어 · 커머스 · 이벤트 및 디지털 채널 현황 및 바로가기</p>
+      </div>
+      <div class="data-as-of" id="dataAsOf">DATA AS OF 2026.12.17</div>
+    </section>
+
+    <!-- KPI 요약 카드 4개 -->
+    <section class="kpi-grid" id="kpiGrid" aria-label="핵심 지표 요약"></section>
+
+    <!-- 필터 탭 & 검색 바 -->
+    <section class="controls-bar" aria-label="필터 및 검색">
+      <div class="controls-left">
+        <div class="filter-pill-group" role="tablist" aria-label="상태 필터">
+          <button type="button" class="filter-tab active" data-filter="전체" role="tab" aria-selected="true">전체</button>
+          <button type="button" class="filter-tab" data-filter="운영 중" role="tab" aria-selected="false">운영 중</button>
+          <button type="button" class="filter-tab" data-filter="시즌제" role="tab" aria-selected="false">시즌제</button>
+          <button type="button" class="filter-tab" data-filter="업무·관리" role="tab" aria-selected="false">업무·관리</button>
+        </div>
+        <div class="link-count-badge" id="linkCountBadge"></div>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input
+          type="text"
+          class="search-input"
+          id="searchInput"
+          placeholder="컨텐츠명 또는 플랫폼 검색"
+          aria-label="컨텐츠명 또는 플랫폼 검색"
+        />
+      </div>
+    </section>
+
+    <!-- 대형 미디어 카드 섹션 (일간스포츠 + KGMA, 이코노미스트 + 일인치·스트롱맨) -->
+    <section class="media-cards-wrap" id="mediaCardsContainer"></section>
+
+    <!-- 하단 3열 그룹 카드 그리드 -->
+    <section class="group-grid" id="groupCardsContainer"></section>
+
+    <!-- 검색 결과 없음 안내 -->
+    <section class="empty-state" id="emptyState">
+      <div class="empty-state-title">검색 결과가 없습니다.</div>
+      <div class="empty-state-desc">다른 검색어나 상태 필터를 선택해 보세요.</div>
+    </section>
+  </main>
+
+  <!-- 3. 하단 푸터 -->
+  <footer class="site-footer">
+    <div class="container">
+      <span id="footerLeft">자료: 이데일리M 디지털 사이트·채널 및 뉴미디어팀 운영 현황 (2026.12.17)</span>
+      <span id="footerRight">각 행 클릭 시 해당 페이지로 이동 · 데이터는 상단 스크립트에서 손쉽게 수정 가능</span>
+    </div>
+  </footer>
+
+  <!-- 우측 하단 토스트 알림 컨테이너 -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    /* =====================================================================
+       [상단 설정 및 데이터 영역]
+       아래 SITE_CONFIG, SITEMAP_GROUPS를 수정하면
+       페이지 전체의 텍스트, 수치(KPI·링크 수 자동 계산), 항목, URL이 반영됩니다.
+       ===================================================================== */
+
+    const SITE_CONFIG = {
+      brandName: "이데일리M",
+      brandSub: "DIGITAL CONTENT SITEMAP",
+      officialUrl: "https://isplus.com",
+      officialLabel: "공식 홈페이지",
+      eyebrow: "CONTENT DIRECTORY / 2026",
+      title: "이데일리M 디지털 컨텐츠 사이트맵",
+      subtitle: "미디어 · 커머스 · 이벤트 및 디지털 채널 현황 및 바로가기",
+      dataAsOf: "DATA AS OF 2026.12.17",
+      footerLeft: "자료: 이데일리M 디지털 사이트·채널 및 뉴미디어팀 운영 현황 (2026.12.17)",
+      footerRight: "각 행 클릭 시 해당 페이지로 이동 · 데이터는 상단 스크립트에서 손쉽게 수정 가능"
+    };
+
+    const SITEMAP_GROUPS = [
+      /* -------------------------------------------------------------------
+         카드 1: 일간스포츠 + KGMA 공식 채널 연결 (대형 좌우 분할 레이아웃)
+         ------------------------------------------------------------------- */
+      {
+        id: "isplus",
+        layout: "media",
+        badgeCode: "IS",
+        badgeSub: "MEDIA",
+        title: "일간스포츠",
+        items: [
+          {
+            name: "공식 홈페이지 (isplus.com)",
+            platform: "웹",
+            status: "운영 중",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://isplus.com"
+          },
+          {
+            name: "일간스포츠 네이버 (언론사 홈)",
+            platform: "네이버",
+            status: "운영 중",
+            icon: "naver",
+            hasLinkBadge: true,
+            url: "https://media.naver.com/press/241"
+          },
+          {
+            name: "일간스포츠 다음 홈",
+            platform: "다음",
+            status: "운영 중",
+            icon: "daum",
+            hasLinkBadge: true,
+            url: "https://v.daum.net/channel/13/home"
+          },
+          {
+            name: "일간스포츠 야구 유튜브",
+            platform: "유튜브",
+            status: "운영 중",
+            icon: "youtube",
+            hasLinkBadge: true,
+            url: "https://www.youtube.com/channel/UC5zXl0ARIleCjq2YpGXWp1w"
+          },
+          {
+            name: "스포츠 유튜브",
+            platform: "유튜브",
+            status: "운영 중",
+            icon: "youtube",
+            hasLinkBadge: true,
+            url: "https://www.youtube.com/@issports.football"
+          },
+          {
+            name: "스포츠 인스타그램",
+            sub: "지금은 축군데 스포츠로 통합예정",
+            platform: "인스타그램",
+            status: "운영 중",
+            icon: "instagram",
+            hasLinkBadge: true,
+            url: "https://www.instagram.com/issports.football/"
+          },
+          {
+            name: "야구 인스타그램",
+            platform: "인스타그램",
+            status: "운영 중",
+            icon: "instagram",
+            hasLinkBadge: true,
+            url: "https://www.instagram.com/issports.baseball/"
+          },
+          {
+            name: "일간스포츠 네이버 블로그",
+            platform: "네이버",
+            status: "운영 중",
+            icon: "naver",
+            hasLinkBadge: true,
+            url: "https://blog.naver.com/ilgansportsofficial"
+          },
+          {
+            name: "일간스포츠 페이스북",
+            platform: "페이스북",
+            status: "운영 중",
+            icon: "facebook",
+            hasLinkBadge: true,
+            url: "https://www.facebook.com/ilgansports.official/"
+          },
+          {
+            name: "일간스포츠 트위터(X)",
+            platform: "X(트위터)",
+            status: "운영 중",
+            icon: "x",
+            hasLinkBadge: true,
+            url: "https://x.com/ilgansports_spo"
+          },
+          {
+            name: "일간스포츠 치지직",
+            platform: "치지직",
+            status: "운영 중",
+            icon: "chzzk",
+            hasLinkBadge: true,
+            url: "https://chzzk.naver.com/52facbb80b09623f9c54c9fe9352287e"
+          },
+          {
+            name: "일간스포츠 스토어 (스마트스토어)",
+            platform: "커머스",
+            status: "운영 중",
+            icon: "store",
+            hasLinkBadge: false,
+            url: "#"
+          }
+        ],
+        subGroups: [
+          {
+            id: "kgma",
+            title: "KGMA 공식 채널",
+            headerIcon: "trophy",
+            headerBg: "#FEF3C7",
+            headerColor: "#D97706",
+            items: [
+              {
+                name: "KGMA 공식 사이트",
+                sub: "웹 · 10월 · 개발사: 쿠궁 · 영상: CNR",
+                platform: "웹",
+                status: "운영 중",
+                icon: "globe",
+                hasLinkBadge: true,
+                url: "https://kgma-is.com/index.html"
+              },
+              {
+                name: "KGMA 유튜브",
+                sub: "유튜브",
+                platform: "유튜브",
+                status: "운영 중",
+                icon: "youtube",
+                hasLinkBadge: true,
+                url: "https://www.youtube.com/@KGMA_OFFICIAL"
+              },
+              {
+                name: "KGMA 네이버TV",
+                sub: "네이버TV",
+                platform: "네이버TV",
+                status: "운영 중",
+                icon: "navertv",
+                hasLinkBadge: true,
+                url: "https://tv.naver.com/kgma"
+              },
+              {
+                name: "KGMA 트위터(X)",
+                sub: "X(트위터)",
+                platform: "X(트위터)",
+                status: "운영 중",
+                icon: "x",
+                hasLinkBadge: true,
+                url: "https://x.com/ilgansports"
+              },
+              {
+                name: "KGMA 틱톡",
+                sub: "틱톡",
+                platform: "틱톡",
+                status: "운영 중",
+                icon: "tiktok",
+                hasLinkBadge: true,
+                url: "https://www.tiktok.com/@kgma_official"
+              },
+              {
+                name: "KGMA 인스타그램",
+                sub: "인스타그램",
+                platform: "인스타그램",
+                status: "운영 중",
+                icon: "instagram",
+                hasLinkBadge: true,
+                url: "https://www.instagram.com/kgma_official.kr/"
+              }
+            ]
+          }
+        ]
+      },
+
+      /* -------------------------------------------------------------------
+         카드 2: 이코노미스트 + 일인치 · 스트롱맨 연결 (대형 좌우 분할 레이아웃)
+         ------------------------------------------------------------------- */
+      {
+        id: "economist",
+        layout: "media",
+        badgeCode: "EC",
+        badgeSub: "MEDIA",
+        title: "이코노미스트",
+        items: [
+          {
+            name: "공식 홈페이지 (economist.co.kr)",
+            platform: "웹",
+            status: "운영 중",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://economist.co.kr/"
+          },
+          {
+            name: "이코노미스트 유튜브",
+            platform: "유튜브",
+            status: "운영 중",
+            icon: "youtube",
+            hasLinkBadge: true,
+            url: "https://www.youtube.com/@economist_korea"
+          },
+          {
+            name: "이코노미스트 페이스북",
+            platform: "페이스북",
+            status: "운영 중",
+            icon: "facebook",
+            hasLinkBadge: true,
+            url: "https://www.facebook.com/economist.korea"
+          },
+          {
+            name: "이코노미스트 네이버 블로그",
+            platform: "네이버",
+            status: "운영 중",
+            icon: "naver",
+            hasLinkBadge: true,
+            url: "https://blog.naver.com/j_economist"
+          },
+          {
+            name: "이코노미스트 트위터(X)",
+            platform: "X(트위터)",
+            status: "운영 중",
+            icon: "x",
+            hasLinkBadge: true,
+            url: "https://x.com/Economist_Korea"
+          },
+          {
+            name: "이코노미스트 다음 숏폼",
+            platform: "다음",
+            status: "운영 중",
+            icon: "daum",
+            hasLinkBadge: true,
+            url: "https://v.daum.net/channel/550618/home"
+          }
+        ],
+        subGroups: [
+          {
+            id: "strongman",
+            title: "일인치 · 스트롱맨",
+            headerIcon: "replay",
+            headerBg: "#FEE2E2",
+            headerColor: "#EF4444",
+            items: [
+              {
+                name: "일인치 유튜브 (구 스트롱맨)",
+                sub: "@스트롱맨STRONGMAN",
+                platform: "유튜브",
+                status: "운영 중",
+                icon: "youtube",
+                hasLinkBadge: true,
+                url: "https://www.youtube.com/@%EC%8A%A4%ED%8A%B8%EB%A1%B1%EB%A7%A8STRONGMAN"
+              },
+              {
+                name: "일인치 인스타그램 (구 스트롱맨)",
+                sub: "인스타그램",
+                platform: "인스타그램",
+                status: "운영 중",
+                icon: "instagram",
+                hasLinkBadge: true,
+                url: "https://www.instagram.com/strongman.kr/"
+              },
+              {
+                name: "스트롱맨 틱톡",
+                sub: "틱톡",
+                platform: "틱톡",
+                status: "운영 중",
+                icon: "tiktok",
+                hasLinkBadge: true,
+                url: "https://www.tiktok.com/@economist_korea"
+              },
+              {
+                name: "스트롱맨 스레드",
+                sub: "스레드",
+                platform: "스레드",
+                status: "운영 중",
+                icon: "threads",
+                hasLinkBadge: true,
+                url: "https://www.threads.com/@strongman.kr"
+              }
+            ]
+          }
+        ]
+      },
+
+      /* -------------------------------------------------------------------
+         카드 3: 뉴미디어팀
+         ------------------------------------------------------------------- */
+      {
+        id: "newmedia",
+        layout: "card",
+        headerIcon: "sparkle",
+        headerBg: "#F3E8FF",
+        headerColor: "#9333EA",
+        title: "뉴미디어팀",
+        items: [
+          {
+            name: "아이세 인스타그램",
+            sub: "인스타그램",
+            platform: "인스타그램",
+            status: "운영 중",
+            icon: "instagram",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "하이니티 인스타그램",
+            sub: "인스타그램 · M에서 운영 중",
+            platform: "인스타그램",
+            status: "운영 중",
+            icon: "instagram",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "투투 매거진 인스타그램",
+            sub: "인스타그램",
+            platform: "인스타그램",
+            status: "운영 중",
+            icon: "instagram",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "클라우트 인스타그램",
+            sub: "인스타그램",
+            platform: "인스타그램",
+            status: "운영 중",
+            icon: "instagram",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "스튜디오매일매일 유튜브",
+            sub: "유튜브 · URL 일부 잘림 확인 필요",
+            platform: "유튜브",
+            status: "운영 중",
+            icon: "youtube",
+            hasLinkBadge: false,
+            url: "#"
+          }
+        ]
+      },
+
+      /* -------------------------------------------------------------------
+         카드 4: 포럼 · 어워즈 & 행사 (기본 보기 시 중앙 2행 스팬)
+         ------------------------------------------------------------------- */
+      {
+        id: "events",
+        layout: "card",
+        spanTwoRows: true,
+        headerIcon: "cap",
+        headerBg: "#EEF2FF",
+        headerColor: "#4F46E5",
+        title: "포럼 · 어워즈 & 행사",
+        items: [
+          {
+            name: "캠핑요리축제",
+            sub: "웹 · 3월 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://campingcook.isplus.com/"
+          },
+          {
+            name: "스포츠마케팅써밋 (SMSA)",
+            sub: "웹 · 4월 · CC포럼 병행 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://smsa.isplus.com/2025/"
+          },
+          {
+            name: "K게임포럼",
+            sub: "웹 · 5월 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "K포럼",
+            sub: "웹 · 6월 · 모바일 초대장 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://kf.isplus.com/2025/"
+          },
+          {
+            name: "런서울런 (Run Seoul Run)",
+            sub: "웹 · 8월 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "마르디 메크르디 야구대상",
+            sub: "웹 · 11월 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://is-baseball.com/"
+          },
+          {
+            name: "KGAA",
+            sub: "웹 · 11월 · 개발사: 쿠궁 · 영상: CNR",
+            platform: "웹",
+            status: "시즌제",
+            icon: "globe",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "2026 테크포럼 (이데일리M)",
+            sub: "웹",
+            platform: "웹",
+            status: "운영 중",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://edailym.com"
+          },
+          {
+            name: "별걸드림 (자선바자회)",
+            sub: "아임웹예약",
+            platform: "아임웹예약",
+            status: "운영 중",
+            icon: "calendar",
+            hasLinkBadge: false,
+            url: "#"
+          }
+        ]
+      },
+
+      /* -------------------------------------------------------------------
+         카드 5: 공통 업무 · 포털 스튜디오
+         ------------------------------------------------------------------- */
+      {
+        id: "studio",
+        layout: "card",
+        headerIcon: "grid",
+        headerBg: "#EEF2FF",
+        headerColor: "#4F46E5",
+        title: "공통 업무 · 포털 스튜디오",
+        items: [
+          {
+            name: "WCMS (기사·사이트 관리)",
+            sub: "사내 시스템",
+            platform: "사내 시스템",
+            status: "업무·관리",
+            icon: "gear",
+            hasLinkBadge: true,
+            url: "https://wcms.edaily.co.kr/dashboard"
+          },
+          {
+            name: "그룹웨어 (KG그룹)",
+            sub: "사내 시스템",
+            platform: "사내 시스템",
+            status: "업무·관리",
+            icon: "gear",
+            hasLinkBadge: true,
+            url: "https://gw.kggroup.co.kr/"
+          },
+          {
+            name: "네이버 스마트콘텐츠스튜디오",
+            sub: "포털 스튜디오",
+            platform: "포털 스튜디오",
+            status: "업무·관리",
+            icon: "naver",
+            hasLinkBadge: true,
+            url: "https://g.scons.naver.com/editHome"
+          },
+          {
+            name: "다음채널 스튜디오 (일간)",
+            sub: "포털 스튜디오",
+            platform: "포털 스튜디오",
+            status: "업무·관리",
+            icon: "daum",
+            hasLinkBadge: true,
+            url: "https://channel.daum.net/studio/channels/13"
+          },
+          {
+            name: "구글 애널리틱스 (GA)",
+            sub: "분석 도구",
+            platform: "분석 도구",
+            status: "업무·관리",
+            icon: "analytics",
+            hasLinkBadge: true,
+            url: "https://analytics.google.com/"
+          },
+          {
+            name: "KG에듀 (필수교육)",
+            sub: "사내 시스템",
+            platform: "사내 시스템",
+            status: "업무·관리",
+            icon: "edu",
+            hasLinkBadge: true,
+            url: "https://ehrd.kggroup.co.kr/"
+          }
+        ]
+      },
+
+      /* -------------------------------------------------------------------
+         카드 6: 디지털 인프라 · 제휴 관리
+         ------------------------------------------------------------------- */
+      {
+        id: "infra",
+        layout: "card",
+        headerIcon: "shield",
+        headerBg: "#E0F2FE",
+        headerColor: "#0284C7",
+        title: "디지털 인프라 · 제휴 관리",
+        items: [
+          {
+            name: "후이즈 (도메인 관리)",
+            sub: "인프라",
+            platform: "인프라",
+            status: "업무·관리",
+            icon: "domain",
+            hasLinkBadge: true,
+            url: "https://whois.co.kr/"
+          },
+          {
+            name: "시큐어사인 (SSL 인증서)",
+            sub: "보안·인프라",
+            platform: "보안·인프라",
+            status: "업무·관리",
+            icon: "ssl",
+            hasLinkBadge: true,
+            url: "https://www.sslcert.co.kr/"
+          },
+          {
+            name: "EDL (광고·SSP)",
+            sub: "광고·제휴",
+            platform: "광고·제휴",
+            status: "업무·관리",
+            icon: "ad",
+            hasLinkBadge: true,
+            url: "https://edlssp.innorame.com/"
+          },
+          {
+            name: "뷰어스 (MSN 제휴)",
+            sub: "콘텐츠 제휴",
+            platform: "콘텐츠 제휴",
+            status: "업무·관리",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://cp-admin.viewus.co.kr/"
+          },
+          {
+            name: "뉴스픽 (일간 제휴)",
+            sub: "콘텐츠 제휴",
+            platform: "콘텐츠 제휴",
+            status: "업무·관리",
+            icon: "globe",
+            hasLinkBadge: true,
+            url: "https://partners-admin.newspic.kr/login?unauth"
+          }
+        ]
+      },
+
+      /* -------------------------------------------------------------------
+         카드 7: 커머스 & 특화 채널 (행 간 빈 여백 제거)
+         ------------------------------------------------------------------- */
+      {
+        id: "commerce",
+        layout: "card",
+        headerIcon: "bag",
+        headerBg: "#DCFCE7",
+        headerColor: "#16A34A",
+        title: "커머스 & 특화 채널",
+        items: [
+          {
+            name: "일간스포츠 특별판 스마트스토어",
+            sub: "스마트스토어 · 리센느·삼성 라이온즈 등",
+            platform: "스마트스토어",
+            status: "운영 중",
+            icon: "store",
+            hasLinkBadge: false,
+            url: "#"
+          },
+          {
+            name: "카카오비즈니스 채널",
+            sub: "카카오",
+            platform: "카카오",
+            status: "운영 중",
+            icon: "kakao",
+            hasLinkBadge: false,
+            url: "#"
+          }
+        ]
+      }
+    ];
+
+    /* =====================================================================
+       [인라인 SVG 아이콘 라이브러리]
+       ===================================================================== */
+    function getPlatformIconSvg(type) {
+      switch (type) {
+        case "globe":
+          return `
+            <div class="platform-icon-box" style="background:#F3F4F6;color:#6B7280;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18"></path>
+                <path d="M12 3a14 14 0 0 1 0 18"></path>
+                <path d="M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+            </div>`;
+        case "naver":
+          return `
+            <div class="platform-icon-box" style="background:#03C75A;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.273 12.845L7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727z"/>
+              </svg>
+            </div>`;
+        case "navertv":
+          return `
+            <div class="platform-icon-box" style="background:#03C75A;color:#FFFFFF;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M7 5v14l11-7z"/>
+              </svg>
+            </div>`;
+        case "daum":
+          return `
+            <div class="platform-icon-box" style="background:#2563EB;color:#FFFFFF;">
+              <span style="font-size:13px;font-weight:800;line-height:1;">D</span>
+            </div>`;
+        case "youtube":
+          return `
+            <div class="platform-icon-box" style="background:#FF0000;color:#FFFFFF;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5.5v13l10-6.5z"/>
+              </svg>
+            </div>`;
+        case "instagram":
+          return `
+            <div class="platform-icon-box" style="background:linear-gradient(135deg,#F58529 0%,#DD2A7B 55%,#8134AF 100%);color:#FFFFFF;">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+              </svg>
+            </div>`;
+        case "facebook":
+          return `
+            <div class="platform-icon-box" style="background:#1877F2;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14.5 8.5V6.7c0-.9.6-1.2 1.1-1.2h2V2h-3.1C11 2 10.2 4.3 10.2 6.5v2H8v3.6h2.2V22h4.3v-9.9h2.9l.4-3.6h-3.3z"/>
+              </svg>
+            </div>`;
+        case "x":
+          return `
+            <div class="platform-icon-box" style="background:#111827;color:#FFFFFF;">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>`;
+        case "chzzk":
+          return `
+            <div class="platform-icon-box" style="background:#00FFA3;color:#111827;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/>
+              </svg>
+            </div>`;
+        case "store":
+          return `
+            <div class="platform-icon-box" style="background:#03C75A;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 7h12l1 13H5L6 7z"></path>
+                <path d="M9 7a3 3 0 0 1 6 0"></path>
+              </svg>
+            </div>`;
+        case "tiktok":
+          return `
+            <div class="platform-icon-box" style="background:#000000;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 1 1-2.59-2.59c.27 0 .52.04.76.12V9.79a5.73 5.73 0 0 0-.76-.05A5.68 5.68 0 1 0 15.54 15.4V9.02a7.34 7.34 0 0 0 4.3 1.38V7.31a4.28 4.28 0 0 1-3.24-1.49z"/>
+              </svg>
+            </div>`;
+        case "threads":
+          return `
+            <div class="platform-icon-box" style="background:#000000;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-3.92 7.94"></path>
+              </svg>
+            </div>`;
+        case "calendar":
+          return `
+            <div class="platform-icon-box" style="background:#2563EB;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                <path d="M16 2v4M8 2v4M3 10h18"></path>
+              </svg>
+            </div>`;
+        case "gear":
+          return `
+            <div class="platform-icon-box" style="background:#4F46E5;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>`;
+        case "analytics":
+          return `
+            <div class="platform-icon-box" style="background:#F97316;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="4" y="13" width="3.5" height="7" rx="1"></rect>
+                <rect x="10.25" y="9" width="3.5" height="11" rx="1"></rect>
+                <rect x="16.5" y="4" width="3.5" height="16" rx="1"></rect>
+              </svg>
+            </div>`;
+        case "domain":
+          return `
+            <div class="platform-icon-box" style="background:#0EA5E9;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M4 12h16"></path>
+              </svg>
+            </div>`;
+        case "ssl":
+          return `
+            <div class="platform-icon-box" style="background:#0284C7;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="9" rx="2"></rect>
+                <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+              </svg>
+            </div>`;
+        case "ad":
+          return `
+            <div class="platform-icon-box" style="background:#F59E0B;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"></path>
+                <path d="M16 9a4 4 0 0 1 0 6"></path>
+              </svg>
+            </div>`;
+        case "edu":
+          return `
+            <div class="platform-icon-box" style="background:#0D9488;color:#FFFFFF;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 10L12 5 2 10l10 5 10-5z"></path>
+                <path d="M6 12v5c3 2 9 2 12 0v-5"></path>
+              </svg>
+            </div>`;
+        case "kakao":
+          return `
+            <div class="platform-icon-box" style="background:#FEE500;color:#191919;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 4C6.9 4 2.8 7.2 2.8 11.2c0 2.5 1.7 4.7 4.2 6l-.9 3.2c-.1.3.2.5.4.3l3.8-2.5c.6.1 1.1.1 1.7.1 5.1 0 9.2-3.2 9.2-7.1S17.1 4 12 4z"/>
+              </svg>
+            </div>`;
+        default:
+          return getPlatformIconSvg("globe");
+      }
+    }
+
+    function getHeaderIconSvg(type) {
+      switch (type) {
+        case "sparkle":
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/></svg>`;
+        case "replay":
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
+        case "trophy":
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg>`;
+        case "cap":
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>`;
+        case "grid":
+          return `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>`;
+        case "shield":
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`;
+        case "bag":
+          return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l1 13H5L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>`;
+        default:
+          return "";
+      }
+    }
+
+    function getStatusClass(status) {
+      if (status === "업무·관리") return "admin";
+      if (status === "시즌제") return "season";
+      return "active";
+    }
+
+    const ARROW_SVG = `
+      <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 17L17 7"></path>
+        <path d="M7 7h10v10"></path>
+      </svg>`;
+
+    /* =====================================================================
+       [집계 헬퍼, 상태 관리 및 토스트 알림]
+       ===================================================================== */
+    function getAllGroupItems(group) {
+      const subItems = (group.subGroups || []).flatMap((sg) => sg.items || []);
+      return [...(group.items || []), ...subItems];
+    }
+
+    function hasActiveUrl(item) {
+      return Boolean(item.url && item.url !== "#");
+    }
+
+    function computeStats() {
+      const allItems = SITEMAP_GROUPS.flatMap(getAllGroupItems);
+      return {
+        groupCount: SITEMAP_GROUPS.length,
+        totalCount: allItems.length,
+        activeCount: allItems.filter((item) => item.status === "운영 중").length,
+        adminCount: allItems.filter((item) => item.status === "업무·관리").length,
+        linkCount: allItems.filter(hasActiveUrl).length
+      };
+    }
+
+    let currentFilter = "전체";
+    let currentQuery = "";
+
+    function showToast(message) {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = "toast";
+      toast.innerHTML = `<span class="toast-dot" aria-hidden="true"></span><span>${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.add("show");
+      });
+
+      setTimeout(() => {
+        toast.classList.remove("show");
+        setTimeout(() => toast.remove(), 220);
+      }, 3200);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function handleItemClick(item) {
+      if (item.url && item.url !== "#") {
+        window.open(item.url, "_blank", "noopener,noreferrer");
+      } else {
+        showToast(`${item.name} URL이 아직 등록되지 않았습니다. 상단 스크립트 데이터에서 url을 입력해 연결해 주세요.`);
+      }
+    }
+
+    /* =====================================================================
+       [초기 메타 및 KPI 렌더링]
+       ===================================================================== */
+    function initStaticContent() {
+      const stats = computeStats();
+
+      document.getElementById("headerLogo").textContent = SITE_CONFIG.brandName;
+      document.getElementById("headerBrandSub").textContent = SITE_CONFIG.brandSub;
+      document.getElementById("headerCta").href = SITE_CONFIG.officialUrl;
+
+      document.getElementById("pageEyebrow").textContent = SITE_CONFIG.eyebrow;
+      document.getElementById("pageTitle").textContent = SITE_CONFIG.title;
+      document.getElementById("pageSubtitle").textContent = SITE_CONFIG.subtitle;
+      document.getElementById("dataAsOf").textContent = SITE_CONFIG.dataAsOf;
+
+      document.getElementById("linkCountBadge").innerHTML = `
+        <span class="link-count-dot" aria-hidden="true"></span>
+        <span>링크 연결 ${stats.linkCount} 개</span>
+      `;
+
+      document.getElementById("footerLeft").textContent = SITE_CONFIG.footerLeft;
+      document.getElementById("footerRight").textContent = SITE_CONFIG.footerRight;
+
+      const kpiItems = [
+        { label: "컨텐츠 그룹", value: stats.groupCount, colorClass: "" },
+        { label: "세부 사이트/채널", value: stats.totalCount, colorClass: "" },
+        { label: "운영 중", value: stats.activeCount, colorClass: "green" },
+        { label: "업무·관리", value: stats.adminCount, colorClass: "blue" }
+      ];
+
+      document.getElementById("kpiGrid").innerHTML = kpiItems.map((kpi) => `
+        <div class="kpi-card">
+          <span class="kpi-label">${escapeHtml(kpi.label)}</span>
+          <span class="kpi-value ${escapeHtml(kpi.colorClass)}">${escapeHtml(kpi.value)}</span>
+        </div>
+      `).join("");
+    }
+
+    /* =====================================================================
+       [필터링 및 메인 카드 동적 렌더링]
+       ===================================================================== */
+    function matchesFilterAndSearch(item, groupTitle, subGroupTitle) {
+      const statusOk = currentFilter === "전체" || item.status === currentFilter;
+      if (!statusOk) return false;
+
+      if (!currentQuery) return true;
+      const q = currentQuery.toLowerCase();
+      const target = [
+        item.name || "",
+        item.sub || "",
+        item.platform || "",
+        item.status || "",
+        subGroupTitle || "",
+        groupTitle || ""
+      ].join(" ").toLowerCase();
+      return target.includes(q);
+    }
+
+    function appendMediaRows(container, items) {
+      const total = items.length;
+      const isOdd = total % 2 === 1;
+
+      items.forEach((item, idx) => {
+        const isLinked = hasActiveUrl(item);
+        const row = document.createElement(isLinked ? "a" : "div");
+        row.className = "media-row";
+
+        if (isOdd && idx === total - 1) {
+          row.classList.add("span-full");
+        }
+
+        const isLastItem = idx === total - 1;
+        const isLastRowDesktop = isOdd ? isLastItem : idx >= total - 2;
+        if (isLastRowDesktop) {
+          row.classList.add("no-border-bottom-desktop");
+        }
+        if (isLastItem) {
+          row.classList.add("no-border-bottom-all");
+        }
+
+        if (isLinked) {
+          row.href = item.url;
+          row.target = "_blank";
+          row.rel = "noopener noreferrer";
+          row.title = item.url;
+        } else {
+          row.setAttribute("role", "button");
+          row.setAttribute("tabindex", "0");
+          row.addEventListener("click", () => handleItemClick(item));
+          row.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleItemClick(item);
+            }
+          });
+        }
+
+        const linkBadge = isLinked ? `<span class="link-pill">LINK</span>` : "";
+        const extraSub = item.sub && item.sub !== item.platform
+          ? `<span class="row-sub">${escapeHtml(item.sub)}</span>`
+          : "";
+        const statusClass = getStatusClass(item.status);
+
+        row.innerHTML = `
+          <div class="row-left">
+            ${getPlatformIconSvg(item.icon)}
+            <div class="row-text-wrap">
+              <div class="row-title-line">
+                <span class="row-name">${escapeHtml(item.name)}</span>
+                ${linkBadge}
+              </div>
+              ${extraSub}
+            </div>
+          </div>
+          <div class="row-right">
+            <div class="row-right-stack">
+              <span class="platform-label">${escapeHtml(item.platform)}</span>
+              <span class="status-label ${statusClass}">${escapeHtml(item.status)}</span>
+            </div>
+            ${ARROW_SVG}
+          </div>
+        `;
+
+        container.appendChild(row);
+      });
+    }
+
+    function renderSitemap() {
+      const mediaContainer = document.getElementById("mediaCardsContainer");
+      const groupContainer = document.getElementById("groupCardsContainer");
+      const emptyState = document.getElementById("emptyState");
+
+      mediaContainer.innerHTML = "";
+      groupContainer.innerHTML = "";
+
+      const isFiltering = currentFilter !== "전체" || currentQuery.length > 0;
+      let totalVisibleGroups = 0;
+
+      SITEMAP_GROUPS.forEach((group) => {
+        if (group.layout === "media") {
+          const mainItems = isFiltering
+            ? group.items.filter((item) => matchesFilterAndSearch(item, group.title, ""))
+            : group.items;
+
+          const visibleSubGroups = (group.subGroups || [])
+            .map((sg) => ({
+              ...sg,
+              visibleItems: isFiltering
+                ? sg.items.filter((item) => matchesFilterAndSearch(item, group.title, sg.title))
+                : sg.items
+            }))
+            .filter((sg) => sg.visibleItems.length > 0);
+
+          const totalVisibleCount = mainItems.length + visibleSubGroups.reduce((acc, sg) => acc + sg.visibleItems.length, 0);
+          if (totalVisibleCount === 0) return;
+
+          totalVisibleGroups += 1;
+
+          const allItems = getAllGroupItems(group);
+          const allLinkCount = allItems.filter(hasActiveUrl).length;
+          const summaryText = `세부 채널 ${allItems.length}개 · 링크 ${allLinkCount}개`;
+
+          const connectedTagsHtml = (group.subGroups || []).length > 0
+            ? `<div class="media-connected-tags">
+                ${(group.subGroups || []).map((sg) => `<span class="media-connected-tag">연결 · ${escapeHtml(sg.title)}</span>`).join("")}
+               </div>`
+            : "";
+
+          const card = document.createElement("article");
+          card.className = "media-card";
+
+          const left = document.createElement("div");
+          left.className = "media-card-left";
+          left.innerHTML = `
+            <div class="media-badge-circle">
+              <span class="media-badge-code">${escapeHtml(group.badgeCode)}</span>
+              <span class="media-badge-sub">${escapeHtml(group.badgeSub)}</span>
+            </div>
+            <h2 class="media-card-title">${escapeHtml(group.title)}</h2>
+            <p class="media-card-meta">${escapeHtml(summaryText)}</p>
+            ${connectedTagsHtml}
+          `;
+
+          const right = document.createElement("div");
+          right.className = "media-card-right";
+
+          if (mainItems.length > 0) {
+            appendMediaRows(right, mainItems);
+          }
+
+          visibleSubGroups.forEach((sg, sgIdx) => {
+            const subLinkCount = sg.items.filter(hasActiveUrl).length;
+            const subHeader = document.createElement("div");
+            subHeader.className = "media-sub-header";
+            if (mainItems.length === 0 && sgIdx === 0) {
+              subHeader.classList.add("first-block");
+            }
+
+            subHeader.innerHTML = `
+              <div class="media-sub-left">
+                <span class="media-sub-icon" style="background:${escapeHtml(sg.headerBg)};color:${escapeHtml(sg.headerColor)};">
+                  ${getHeaderIconSvg(sg.headerIcon)}
+                </span>
+                <span class="media-sub-title">${escapeHtml(sg.title)}</span>
+                <span class="connected-pill">연결</span>
+              </div>
+              <span class="media-sub-meta">세부 ${sg.items.length}개 · 링크 ${subLinkCount}개</span>
+            `;
+
+            right.appendChild(subHeader);
+            appendMediaRows(right, sg.visibleItems);
+          });
+
+          card.appendChild(left);
+          card.appendChild(right);
+          mediaContainer.appendChild(card);
+        } else {
+          const displayItems = isFiltering
+            ? group.items.filter((item) => matchesFilterAndSearch(item, group.title, ""))
+            : group.items;
+
+          if (displayItems.length === 0) return;
+
+          totalVisibleGroups += 1;
+
+          const allLinkCount = group.items.filter(hasActiveUrl).length;
+          const summaryText = `세부 항목 ${group.items.length}개 · 링크 ${allLinkCount}개`;
+
+          const card = document.createElement("article");
+          card.className = "group-card";
+          if (group.spanTwoRows && !isFiltering) {
+            card.classList.add("span-two-rows");
+          }
+
+          const header = document.createElement("div");
+          header.className = "group-card-header";
+          header.innerHTML = `
+            <div class="group-header-icon" style="background:${escapeHtml(group.headerBg)};color:${escapeHtml(group.headerColor)};">
+              ${getHeaderIconSvg(group.headerIcon)}
+            </div>
+            <div class="group-header-text">
+              <h2 class="group-title">${escapeHtml(group.title)}</h2>
+              <p class="group-subtitle">${escapeHtml(summaryText)}</p>
+            </div>
+          `;
+
+          const body = document.createElement("div");
+          body.className = "group-card-body";
+
+          displayItems.forEach((item) => {
+            const isLinked = hasActiveUrl(item);
+            const row = document.createElement(isLinked ? "a" : "div");
+            row.className = "group-row";
+
+            if (isLinked) {
+              row.href = item.url;
+              row.target = "_blank";
+              row.rel = "noopener noreferrer";
+              row.title = item.url;
+            } else {
+              row.setAttribute("role", "button");
+              row.setAttribute("tabindex", "0");
+              row.addEventListener("click", () => handleItemClick(item));
+              row.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  handleItemClick(item);
+                }
+              });
+            }
+
+            const linkBadge = isLinked ? `<span class="link-pill">LINK</span>` : "";
+            const subHtml = item.sub ? `<span class="row-sub">${escapeHtml(item.sub)}</span>` : "";
+            const statusClass = getStatusClass(item.status);
+
+            row.innerHTML = `
+              <div class="row-left">
+                ${getPlatformIconSvg(item.icon)}
+                <div class="row-text-wrap">
+                  <div class="row-title-line">
+                    <span class="row-name">${escapeHtml(item.name)}</span>
+                    ${linkBadge}
+                  </div>
+                  ${subHtml}
+                </div>
+              </div>
+              <div class="row-right">
+                <span class="status-label ${statusClass}">${escapeHtml(item.status)}</span>
+                ${ARROW_SVG}
+              </div>
+            `;
+
+            body.appendChild(row);
+          });
+
+          card.appendChild(header);
+          card.appendChild(body);
+          groupContainer.appendChild(card);
+        }
+      });
+
+      mediaContainer.style.display = mediaContainer.children.length > 0 ? "flex" : "none";
+      groupContainer.style.display = groupContainer.children.length > 0 ? "grid" : "none";
+
+      if (totalVisibleGroups === 0) {
+        emptyState.classList.add("show");
+      } else {
+        emptyState.classList.remove("show");
+      }
+    }
+
+    /* =====================================================================
+       [이벤트 바인딩]
+       ===================================================================== */
+    function bindEvents() {
+      const tabs = document.querySelectorAll(".filter-tab");
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          tabs.forEach((t) => {
+            t.classList.remove("active");
+            t.setAttribute("aria-selected", "false");
+          });
+          tab.classList.add("active");
+          tab.setAttribute("aria-selected", "true");
+          currentFilter = tab.getAttribute("data-filter");
+          renderSitemap();
+        });
+      });
+
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", (e) => {
+        currentQuery = e.target.value.trim();
+        renderSitemap();
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initStaticContent();
+      renderSitemap();
+      bindEvents();
+    });
+  </script>
+</body>
+</html>
